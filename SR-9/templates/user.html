@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ page_title }}</title>
+</head>
+<body>
+    <h1>Профиль: {{ user.name|title }}</h1>
+
+    {% if user.is_active %}
+        <p style="color: green;">Активен</p>
+    {% else %}
+        <p style="color: red;">Неактивен</p>
+    {% endif %}
+
+    <h2>Навыки:</h2>
+    <ul>
+    {% for skill in user.skills %}
+        <li>{{ loop.index }}. {{ skill }}</li>
+    {% endfor %}
+    </ul>
+
+    <p>Email: {{ user.email|lower }}</p>
+    <p>Всего навыков: {{ user.skills|length }}</p>
+</body>
+</html>
